@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>se2test-mcp</AssemblyName>
+    <RootNamespace>SE2.TestFramework.Mcp</RootNamespace>
+
+    <!-- dotnet global tool: tools\install-mcp.ps1 packs it and installs it as `se2test-mcp`. -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>se2test-mcp</ToolCommandName>
+    <PackageId>SE2.TestFramework.Mcp</PackageId>
+    <Version>0.1.0</Version>
+    <Description>MCP server for driving a Space Engineers 2 client running the SE2.TestFramework agent.</Description>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+    <!-- Run on a newer .NET runtime if 9 isn't installed. -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Not 2.5.0: it has no net9.0 build any more, and its netstandard2.0 one fails on .NET 9 when it creates the tools. -->
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SE2.TestFramework.Protocol.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SE2.TestFramework.Client\SE2.TestFramework.Client.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Export\SE2.TestFramework.Export.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Mods\SE2.TestFramework.Mods.csproj" />
+  </ItemGroup>
+
+</Project>

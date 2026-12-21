@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Running these tests STARTS THE GAME. That is why they are not in SE2.TestFramework.sln. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <ModFolder>$(MSBuildThisFileDirectory)..\SampleMod</ModFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Sdk\SE2.TestFramework.Sdk.csproj" />
+    <ProjectReference Include="..\SampleMod.Build\SampleMod.Build.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- The mod's Content folder is not in the repo. For your own mod, build it in Keen's VRage editor and leave this out. -->
+  <Target Name="BuildSampleMod" AfterTargets="Build">
+    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)..\SampleMod.Build\bin\$(Configuration)\net9.0\SampleMod.Build.dll&quot; &quot;$(ModFolder)&quot;" />
+  </Target>
+
+  <!-- Tells the tests where the mod is. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="ModFolder" Value="$(ModFolder)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5a3b1e00-0000-4000-8000-000000000002",
+    "DisplayName": "Sample item",
+    "Description": "Made by the test framework's sample mod.",
+    "Icon": "{G}f07eda89-27f7-4d23-8073-00b72b3e7397",
+    "MassPerUnit": 1.5,
+    "Flags": "Stackable",
+    "Type": "Item"
+  }
+}

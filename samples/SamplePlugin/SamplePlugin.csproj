@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A small plugin that can be tested with the framework. Uses the game folder that building the agent
+       found and remembered. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>$(NoWarn);CS1685</NoWarn>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+  <Import Project="..\..\src\SE2.TestFramework.Agent\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\src\SE2.TestFramework.Agent\Game2Dir.local.props')" />
+  <Target Name="CheckGame2Dir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Game2Dir)\VRage.Core.dll')" Text="Space Engineers 2 not found. Build src\SE2.TestFramework.Agent first: it finds the game and remembers it." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Extensibility\SE2.TestFramework.Extensibility.csproj" />
+    <Reference Include="VRage.Core;VRage.Library">
+      <HintPath>$(Game2Dir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

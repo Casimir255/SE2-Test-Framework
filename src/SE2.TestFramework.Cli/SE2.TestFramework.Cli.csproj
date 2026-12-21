@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>se2test</AssemblyName>
+    <RootNamespace>SE2.TestFramework.Cli</RootNamespace>
+
+    <!-- dotnet global tool: tools\install-cli.ps1 packs it and installs it as `se2test`. -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>se2test</ToolCommandName>
+    <PackageId>SE2.TestFramework.Cli</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Command line for driving a Space Engineers 2 client running the SE2.TestFramework agent.</Description>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+    <!-- Run on a newer .NET runtime if 9 isn't installed. -->
+    <RollForward>Major</RollForward>
+    <!-- System.CommandLine's messages in English, like the rest. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SE2.TestFramework.Protocol.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SE2.TestFramework.Client\SE2.TestFramework.Client.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Mods\SE2.TestFramework.Mods.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Inspect\SE2.TestFramework.Inspect.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Export\SE2.TestFramework.Export.csproj" />
+  </ItemGroup>
+
+</Project>

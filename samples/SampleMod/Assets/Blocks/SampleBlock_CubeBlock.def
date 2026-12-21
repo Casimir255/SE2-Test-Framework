@@ -1,0 +1,30 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5a3b1e00-0000-4000-8000-000000000003",
+    "UIData": {
+      "Name": "Sample block",
+      "Icon": "{G}f07eda89-27f7-4d23-8073-00b72b3e7397"
+    },
+    "MountPointGeneratorSettings": {
+      "Enabled": true,
+      "Sampler": "Circular8",
+      "Directions": "All"
+    },
+    "Density": "d8adcfdc-f8e2-467e-9d27-78deae4057da",
+    "Fragility": "c748fae2-a8fe-4012-9936-cf2a570fa685",
+    "DeformationResistance": 0.9,
+    "DestructionThreshold": 0.3,
+    "WeakThreshold": 0.8,
+    "WeaknessMultiplier": 0.8,
+    "Recipe": "bdd6006e-a21d-4694-81f7-47f458d09b7d",
+    "RecipeEfficiency": "30e09afc-4437-49fe-aff5-54553d05d3c4",
+    "BlockKind": "06f48d1d-e481-4b08-aa56-1e7359a70b51",
+    "PCU": 1
+  }
+}

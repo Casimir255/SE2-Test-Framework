@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Wire protocol shared by the in-game agent and every client. No game references: it must load
+       inside the game (next to the agent DLL) and in plain .NET test/CLI processes alike. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SE2.TestFramework.Protocol</RootNamespace>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/_/$(MSBuildProjectName)</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SE2.TestFramework.Client" />
+    <InternalsVisibleTo Include="SE2.TestFramework.Protocol.Tests" />
+  </ItemGroup>
+
+</Project>

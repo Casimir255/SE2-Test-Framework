@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+*.user
+.vs/
+Game2Dir.local.props
+
+dist/
+artifacts/
+samples/SampleMod/Content/

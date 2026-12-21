@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- xUnit fixtures over SE2.TestFramework.Client. Reference it from a plugin's test project. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- xunit.core marks its users as test projects; this is a library, and "dotnet test" on the solution would fail on it. -->
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.core" Version="2.9.2" />
+    <PackageReference Include="xunit.assert" Version="2.9.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SE2.TestFramework.Client\SE2.TestFramework.Client.csproj" />
+    <ProjectReference Include="..\SE2.TestFramework.Mods\SE2.TestFramework.Mods.csproj" />
+  </ItemGroup>
+
+</Project>

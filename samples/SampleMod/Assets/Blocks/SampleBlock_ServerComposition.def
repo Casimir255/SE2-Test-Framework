@@ -1,0 +1,94 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5a3b1e00-0000-4000-8000-000000000004",
+    "TagSlots": [
+      {
+        "$Key": "ChildTransformComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000201"
+      },
+      {
+        "$Key": "HierarchyComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000202"
+      },
+      {
+        "$Key": "IBoundsProvider",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000203"
+      },
+      {
+        "$Key": "GridBlockComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000203"
+      },
+      {
+        "$Key": "MaxHealthComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000203"
+      },
+      {
+        "$Key": "ModelComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000205"
+      },
+      {
+        "$Key": "IBlockPhysicsColliderProvider",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000206"
+      },
+      {
+        "$Key": "PhysicsColliderProvider",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000206"
+      },
+      {
+        "$Key": "IMountPointModifier",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000206"
+      },
+      {
+        "$Key": "IIntegrityModifier",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000206"
+      },
+      {
+        "$Key": "BreakableBlockComponent",
+        "$Value": "5a3b1e00-0000-4000-8000-000000000206"
+      }
+    ],
+    "Components": [
+      {
+        "Key": "5a3b1e00-0000-4000-8000-000000000201",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponent"
+        }
+      },
+      {
+        "Key": "5a3b1e00-0000-4000-8000-000000000202",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponent"
+        }
+      },
+      {
+        "Key": "5a3b1e00-0000-4000-8000-000000000203",
+        "Value": {
+          "Definition": "5a3b1e00-0000-4000-8000-000000000003",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockComponent"
+        }
+      },
+      {
+        "Key": "5a3b1e00-0000-4000-8000-000000000205",
+        "Value": {
+          "Definition": "16ca2154-e2a0-4262-ae00-255c6a2cec58",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponent"
+        }
+      },
+      {
+        "Key": "5a3b1e00-0000-4000-8000-000000000206",
+        "Value": {
+          "Definition": "14be5c8e-a535-4e74-83de-82997b78a5e7",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BreakableBlockComponent"
+        }
+      }
+    ]
+  }
+}

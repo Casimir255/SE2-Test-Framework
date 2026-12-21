@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The small plugin that stays in Steam's Launch Options. One DLL without dependencies: the request's files are
+       compiled in, because a second copy of the Protocol DLL in the game could be taken for the agent's own. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- As in the agent: the game ships System.Text.Json 10. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <!-- No paths of this PC in the DLL. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)..\=/_/</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <!-- The agent remembers where the game is. -->
+  <Import Project="..\SE2.TestFramework.Agent\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\SE2.TestFramework.Agent\Game2Dir.local.props')" />
+
+  <Target Name="ResolveGame2Dir" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Game2Dir)\Game2.Simulation.dll')">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\SE2.TestFramework.Agent\tools\find-game.ps1&quot; -First"
+          ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_FindGameOutput" />
+    </Exec>
+    <PropertyGroup>
+      <Game2Dir Condition="$(_FindGameOutput.Contains('|'))">$(_FindGameOutput.Split('|')[1])</Game2Dir>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(Game2Dir)\Game2.Simulation.dll')" Text="Space Engineers 2 (Steam) not found: $(_FindGameOutput)" />
+    <ItemGroup>
+      <Reference Remove="@(GameRef)" />
+      <Reference Include="@(GameRef)">
+        <HintPath>$(Game2Dir)\%(Identity).dll</HintPath>
+        <Private>false</Private>
+      </Reference>
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="..\SE2.TestFramework.Protocol\LaunchFiles.cs" Link="Linked\LaunchFiles.cs" />
+    <Compile Include="..\SE2.TestFramework.Protocol\LaunchRequest.cs" Link="Linked\LaunchRequest.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <GameRef Include="VRage.Library;VRage.DCS;VRage.Core;Game2.Simulation" />
+    <Reference Include="@(GameRef)">
+      <HintPath>$(Game2Dir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

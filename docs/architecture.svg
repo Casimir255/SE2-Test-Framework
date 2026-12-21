@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title id="title">SE2 Test Framework architecture</title>
+  <desc id="desc">Tests, the se2test command line and the MCP server use one client. It talks over local HTTP to the agent plugin inside Space Engineers 2. The agent calls the plugin or mod under test, and reaches the game through one adapter layer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .name { font-size: 15px; font-weight: 600; fill: #0f172a }
+    .sub { font-size: 12px; fill: #334155 }
+    .label { font-size: 12px; fill: #475569 }
+    .line { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow) }
+  </style>
+  <rect x="1" y="1" width="878" height="618" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g fill="#dbeafe" stroke="#60a5fa">
+    <rect x="40" y="24" width="250" height="60" rx="8"/>
+    <rect x="315" y="24" width="250" height="60" rx="8"/>
+    <rect x="590" y="24" width="250" height="60" rx="8"/>
+  </g>
+  <text class="name" x="165" y="49">Your tests (xUnit)</text>
+  <text class="sub" x="165" y="69">SE2.TestFramework.Sdk, dotnet test</text>
+  <text class="name" x="440" y="49">se2test CLI</text>
+  <text class="sub" x="440" y="69">System.CommandLine, dotnet tool</text>
+  <text class="name" x="715" y="49">MCP server (Claude)</text>
+  <text class="sub" x="715" y="69">SE2.TestFramework.Mcp, stdio</text>
+
+  <path class="line" d="M165 84 V120"/>
+  <path class="line" d="M440 84 V120"/>
+  <path class="line" d="M715 84 V120"/>
+
+  <rect x="40" y="122" width="800" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text class="name" x="440" y="147">SE2.TestFramework.Client + Protocol</text>
+  <text class="sub" x="440" y="167">typed async client, JSON-RPC 2.0 DTOs, reads agent.json (port + token)</text>
+
+  <rect x="24" y="232" width="832" height="348" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="name" x="42" y="256" text-anchor="start">SpaceEngineers2.exe (Steam)</text>
+
+  <path class="line" d="M440 182 V274"/>
+  <text class="label" x="452" y="212" text-anchor="start">HTTP 127.0.0.1:27080, bearer token</text>
+
+  <rect x="42" y="276" width="200" height="84" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text class="name" x="142" y="301">Loader plugin</text>
+  <text class="sub" x="142" y="322">set once in Launch Options;</text>
+  <text class="sub" x="142" y="340">inert without a launch request</text>
+
+  <path class="line" d="M242 318 H308"/>
+  <text class="label" x="273" y="310">loads</text>
+
+  <rect x="310" y="276" width="260" height="84" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text class="name" x="440" y="301">Agent plugin</text>
+  <text class="sub" x="440" y="322">RPC server, engine-thread dispatch;</text>
+  <text class="sub" x="440" y="340">errors, logs, events, recording</text>
+
+  <path class="line" d="M570 318 H636"/>
+  <text class="label" x="601" y="310">calls</text>
+
+  <rect x="638" y="276" width="200" height="84" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text class="name" x="738" y="301">Plugin / mod under test</text>
+  <text class="sub" x="738" y="322">[TestRpc] methods via</text>
+  <text class="sub" x="738" y="340">SE2.TestFramework.Extensibility</text>
+
+  <path class="line" d="M440 360 V394"/>
+
+  <rect x="190" y="396" width="500" height="60" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text class="name" x="440" y="421">Game adapter layer (SE2Core Features)</text>
+  <text class="sub" x="440" y="441">one Feature per command; a game update disables one command, not the game</text>
+
+  <path class="line" d="M290 456 V496"/>
+  <path class="line" d="M590 456 V496"/>
+
+  <g fill="#f1f5f9" stroke="#94a3b8">
+    <rect x="150" y="498" width="280" height="60" rx="8"/>
+    <rect x="450" y="498" width="280" height="60" rx="8"/>
+  </g>
+  <text class="name" x="290" y="523">Server session</text>
+  <text class="sub" x="290" y="543">entities, grids, physics, inventory, sim</text>
+  <text class="name" x="590" y="523">Client session</text>
+  <text class="sub" x="590" y="543">player, input, blueprints, screenshots, UI</text>
+
+  <text x="440" y="603" font-size="11" fill="#64748b">Worlds loaded for a test: autosave off, crash reports off, and the framework never saves them</text>
+</svg>

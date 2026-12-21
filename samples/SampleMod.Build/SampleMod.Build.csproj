@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Writes a mod's Content folder with the installed game's own library, without starting the game.
+       Only for mods made of plain definitions, like SampleMod. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+  <Import Project="..\..\src\SE2.TestFramework.Agent\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\src\SE2.TestFramework.Agent\Game2Dir.local.props')" />
+  <Target Name="CheckGame2Dir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Game2Dir)\VRage.Library.dll')" Text="Space Engineers 2 not found. Build src\SE2.TestFramework.Agent first: it finds the game and remembers it." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="VRage.Library">
+      <HintPath>$(Game2Dir)\VRage.Library.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <AssemblyMetadata Include="Game2Dir" Value="$(Game2Dir)" />
+  </ItemGroup>
+
+</Project>

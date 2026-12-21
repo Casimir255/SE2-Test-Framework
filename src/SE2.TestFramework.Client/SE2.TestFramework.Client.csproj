@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SE2.TestFramework.Client</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SE2.TestFramework.Protocol.Tests" />
+    <InternalsVisibleTo Include="se2test-mcp" />
+    <InternalsVisibleTo Include="se2test" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SE2.TestFramework.Protocol\SE2.TestFramework.Protocol.csproj" />
+  </ItemGroup>
+
+</Project>

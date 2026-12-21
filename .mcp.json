@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "se2": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run", "--project", "src/SE2.TestFramework.Mcp", "-c", "Release", "-v", "quiet",
+        "-p:WarningLevel=0", "-p:NuGetAudit=false", "-p:CheckEolTargetFramework=false"
+      ],
+      "env": { "DOTNET_NOLOGO": "1", "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false" }
+    }
+  }
+}

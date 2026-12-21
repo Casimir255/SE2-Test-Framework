@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Runs without the game: protocol round trips, the client against a fake HttpListener, and the
+       agent's real RpcServer (compiled in from source; it has no game references). -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <!-- Small plugins with Harmony patches, compiled by the tests. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.6" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Protocol\SE2.TestFramework.Protocol.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Client\SE2.TestFramework.Client.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Cli\SE2.TestFramework.Cli.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Mcp\SE2.TestFramework.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Extensibility\SE2.TestFramework.Extensibility.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Sdk\SE2.TestFramework.Sdk.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Mods\SE2.TestFramework.Mods.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Inspect\SE2.TestFramework.Inspect.csproj" />
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Export\SE2.TestFramework.Export.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\RpcServer.cs" Link="Linked\RpcServer.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\Recorder.cs" Link="Linked\Recorder.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\BootWorld.cs" Link="Linked\BootWorld.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\WorldOwnership.cs" Link="Linked\WorldOwnership.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\LogBuffer.cs" Link="Linked\LogBuffer.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\ExtensionMethods.cs" Link="Linked\ExtensionMethods.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\SettingValues.cs" Link="Linked\SettingValues.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\ItemNames.cs" Link="Linked\ItemNames.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\PlainText.cs" Link="Linked\PlainText.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\EventBuffer.cs" Link="Linked\EventBuffer.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Loader\LoaderRun.cs" Link="Linked\LoaderRun.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\StartInfo.cs" Link="Linked\StartInfo.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\ModDirs.cs" Link="Linked\ModDirs.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\ModFinder.cs" Link="Linked\ModFinder.cs" />
+    <Compile Include="..\..\src\SE2.TestFramework.Agent\PatchReader.cs" Link="Linked\PatchReader.cs" />
+  </ItemGroup>
+
+</Project>

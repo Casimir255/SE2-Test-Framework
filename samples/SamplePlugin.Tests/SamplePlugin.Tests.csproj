@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Running these tests STARTS THE GAME. That is why they are not in SE2.TestFramework.sln. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SE2.TestFramework.Sdk\SE2.TestFramework.Sdk.csproj" />
+    <!-- Built first, but not referenced: the game loads the plugin, the tests only talk to it. -->
+    <ProjectReference Include="..\SamplePlugin\SamplePlugin.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Tells the tests where the plugin DLL is. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="PluginPath" Value="$(MSBuildThisFileDirectory)..\SamplePlugin\bin\$(Configuration)\SamplePlugin.dll" />
+  </ItemGroup>
+
+</Project>
